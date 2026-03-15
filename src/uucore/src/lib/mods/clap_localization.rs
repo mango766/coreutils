@@ -583,8 +583,8 @@ mod tests {
         let cmd = create_test_command();
         let result = handle_clap_result(cmd, vec!["test", "--input", "file.txt"]);
         assert!(result.is_ok());
-        let matches = result.unwrap();
-        assert_eq!(matches.get_one::<String>("input").unwrap(), "file.txt");
+        let matches = result.expect("command parsing should succeed");
+        assert_eq!(matches.get_one::<String>("input").expect("input argument should be present"), "file.txt");
     }
 
     #[test]

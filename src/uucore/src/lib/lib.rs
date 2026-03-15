@@ -297,7 +297,7 @@ pub fn localized_help_template_with_colors(
     let mut template = clap::builder::StyledStr::new();
 
     // Add the basic template parts
-    writeln!(template, "{{before-help}}{{about-with-newline}}").unwrap();
+    writeln!(template, "{{before-help}}{{about-with-newline}}").expect("template writing should succeed");
 
     // Add styled usage header (bold + underline like clap's default)
     if colors_enabled {
@@ -305,13 +305,13 @@ pub fn localized_help_template_with_colors(
             template,
             "\x1b[1m\x1b[4m{usage_label}:\x1b[0m {{usage}}\n\n"
         )
-        .unwrap();
+        .expect("styled template writing should succeed");
     } else {
-        write!(template, "{usage_label}: {{usage}}\n\n").unwrap();
+        write!(template, "{usage_label}: {{usage}}\n\n").expect("template writing should succeed");
     }
 
     // Add the rest
-    write!(template, "{{all-args}}{{after-help}}").unwrap();
+    write!(template, "{{all-args}}{{after-help}}").expect("template writing should succeed");
 
     template
 }
@@ -689,7 +689,7 @@ mod tests {
         assert_eq!(collected_to_str.len(), test_vec.len());
         // first indices identical
         for index in 0..2 {
-            assert_eq!(collected_to_str[index], test_vec[index].to_str().unwrap());
+            assert_eq!(collected_to_str[index], test_vec[index].to_str().expect("path should be convertible to string"));
         }
         // lossy conversion for string with illegal encoding is done
         assert_eq!(
@@ -709,8 +709,8 @@ mod tests {
         // assert that the unbroken indices are converted as expected
         for index in 0..2 {
             assert_eq!(
-                collected_to_str.get(index).unwrap(),
-                test_vec.get(index).unwrap().to_str().unwrap()
+                collected_to_str.get(index).expect("collected_to_str should have element at index"),
+                test_vec.get(index).expect("test_vec should have element at index").to_str().expect("path should be convertible to string")
             );
         }
     }
